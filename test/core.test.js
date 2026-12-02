@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseSlidesText, createInitialState, reduce, publicView } from "../public/js/core.js";
+import { parseSlidesText, createInitialState, reduce, publicView, currentMarks } from "../public/js/core.js";
 
 const txt = readFileSync(process.env.DECK || "test/fixtures/friendsgiving.txt", "utf8");
 
@@ -66,4 +66,59 @@ test("TV never sees unrevealed answers", () => {
   s = reduce(s, { type: "reveal" });
   v = publicView(s);
   assert.equal(v.game.categories[0].clues[0].answer, "A Charlie Brown Thanksgiving");
+});
+
+test("tapping ✓ repeatedly scores a clue only once", () => {
+  const { game } = parseSlidesText(txt);
+  let s = createInitialState({ game, teams: ["A", "B", "C"] });
+  const [a, b, c] = s.teams.map((t) => t.id);
+  s = reduce(s, { type: "open", c: 0, r: 0 });
+  s = reduce(s, { type: "correct", teamId: a });
+  const after1 = s;
+  s = reduce(s, { type: "hideAnswer" });
+  assert.equal(reduce(reduce(s, { type: "correct", teamId: b }), { type: "correct", teamId: b }).teams[1].score, 0, "second team can't also be correct");
+  s = after1;
+  for (let i = 0; i < 5; i++) s = reduce(s, { type: "correct", teamId: a });
+  // odd number of extra taps → toggled off, even → on; 1 + 5 = 6 taps → off
+  assert.equal(s.teams[0].score, 0);
+  s = reduce(s, { type: "correct", teamId: a });
+  assert.equal(s.teams[0].score, 200);
+  assert.deepEqual(currentMarks(s), { [a]: "correct" });
+});
+
+test("wrong marks: once per team, swap to correct, toggle off", () => {
+  const { game } = parseSlidesText(txt);
+  let s = createInitialState({ game, teams: ["A", "B"] });
+  const [a, b] = s.teams.map((t) => t.id);
+  s = reduce(s, { type: "open", c: 1, r: 2 }); // $600
+  s = reduce(s, { type: "wrong", teamId: a });
+  s = reduce(s, { type: "wrong", teamId: b });
+  assert.deepEqual(s.teams.map((t) => t.score), [-600, -600]);
+  s = reduce(s, { type: "wrong", teamId: b }); // take it back
+  assert.equal(s.teams[1].score, 0);
+  s = reduce(s, { type: "correct", teamId: a }); // swap wrong → correct
+  assert.equal(s.teams[0].score, 600);
+  assert.equal(s.history.length, 1);
+  s = reduce(s, { type: "undo" });
+  assert.equal(s.teams[0].score, 0);
+  assert.deepEqual(currentMarks(s), {});
+  // marks belong to their clue: a new clue starts clean
+  s = reduce(s, { type: "correct", teamId: a });
+  s = reduce(s, { type: "close" });
+  s = reduce(s, { type: "open", c: 1, r: 3 });
+  assert.deepEqual(currentMarks(s), {});
+  s = reduce(s, { type: "correct", teamId: a });
+  assert.equal(s.teams[0].score, 1400);
+});
+
+test("wrong with no penalty still records the mark", () => {
+  const { game } = parseSlidesText(txt);
+  let s = createInitialState({ game, teams: ["A"], settings: { wrongLoses: false } });
+  const [a] = s.teams.map((t) => t.id);
+  s = reduce(s, { type: "open", c: 0, r: 0 });
+  s = reduce(s, { type: "wrong", teamId: a });
+  s = reduce(s, { type: "wrong", teamId: a });
+  s = reduce(s, { type: "wrong", teamId: a });
+  assert.equal(s.teams[0].score, 0);
+  assert.deepEqual(currentMarks(s), { [a]: "wrong" });
 });

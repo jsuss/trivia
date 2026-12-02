@@ -100,12 +100,25 @@ export class GameRoom extends DurableObject {
     const [client, server] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(server, [role]);
     server.send(this.message(role));
+    if (role === "tv") this.broadcast("host");
     return new Response(null, { status: 101, webSocket: client });
   }
 
-  message(role) {
+  // How many TV screens are connected right now (shown on the host).
+  tvCount(exclude) {
+    return this.ctx.getWebSockets("tv").filter((ws) => ws !== exclude && ws.readyState === 1).length;
+  }
+
+  message(role, exclude) {
     const state = role === "host" ? this.state : publicView(this.state);
-    return JSON.stringify({ type: "state", state, now: Date.now() });
+    return JSON.stringify({ type: "state", state, now: Date.now(), tvs: this.tvCount(exclude) });
+  }
+
+  broadcast(onlyRole, exclude) {
+    for (const sock of this.ctx.getWebSockets(onlyRole)) {
+      if (sock === exclude) continue;
+      try { sock.send(this.message(this.ctx.getTags(sock)[0], exclude)); } catch {}
+    }
   }
 
   async webSocketMessage(ws, data) {
@@ -121,12 +134,11 @@ export class GameRoom extends DurableObject {
     await this.ctx.storage.put("state", next);
     // Any activity pushes the cleanup out another week.
     await this.ctx.storage.setAlarm(Date.now() + ROOM_TTL_MS);
-    for (const sock of this.ctx.getWebSockets()) {
-      try { sock.send(this.message(this.ctx.getTags(sock)[0])); } catch {}
-    }
+    this.broadcast();
   }
 
   async webSocketClose(ws, code) {
     try { ws.close(code === 1005 ? 1000 : code, "closing"); } catch {}
+    if (this.ctx.getTags(ws).includes("tv") && (await this.load())) this.broadcast("host", ws);
   }
 }

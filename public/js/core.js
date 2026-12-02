@@ -49,6 +49,15 @@ export function normalizeGame(game) {
   };
 }
 
+// { teamId: "correct" | "wrong" } for the clue that's open now.
+export function currentMarks(state) {
+  if (!state.current) return {};
+  const key = tileKey(state.current.c, state.current.r);
+  const out = {};
+  for (const h of state.history) if (h.clue === key && h.kind) out[h.teamId] = h.kind;
+  return out;
+}
+
 export function currentClue(state) {
   if (!state.current) return null;
   const cat = state.game.categories[state.current.c];
@@ -109,14 +118,25 @@ export function reduce(prev, action, now = Date.now()) {
     }
     case "correct":
     case "wrong": {
+      // Each team gets at most one mark per clue. Tapping the same mark again
+      // takes it back; tapping the other one swaps it. Only one team can be
+      // correct on a clue.
       const t = team(a.teamId);
-      const v = clueValue();
-      if (!t || !v) return prev;
-      const delta = a.type === "correct" ? v : s.settings.wrongLoses ? -v : 0;
-      if (delta) {
-        t.score += delta;
-        s.history.push({ teamId: t.id, delta, at: now });
+      if (!t || !s.current) return prev;
+      const key = tileKey(s.current.c, s.current.r);
+      const idx = s.history.findIndex((h) => h.clue === key && h.teamId === t.id);
+      const existing = idx >= 0 ? s.history[idx] : null;
+      if (existing) {
+        t.score -= existing.delta;
+        s.history.splice(idx, 1);
+        if (existing.kind === a.type) break; // toggled off
       }
+      if (a.type === "correct" && s.history.some((h) => h.clue === key && h.kind === "correct")) return prev;
+      const v = clueValue();
+      const delta = a.type === "correct" ? v : s.settings.wrongLoses ? -v : 0;
+      t.score += delta;
+      s.history.push({ teamId: t.id, delta, at: now, clue: key, kind: a.type });
+      s.lastMark = { kind: a.type, n: (prev.lastMark?.n || 0) + 1 };
       if (a.type === "correct") { s.phase = "answer"; stopTimer(s); }
       break;
     }
@@ -240,6 +260,7 @@ export function publicView(state) {
   s.history = [];
   return s;
 }
+// Note: the TV keeps `lastMark` so it can play the right sound for new marks only.
 
 // ---------------------------------------------------------------------------
 // Import: Google Slides "File → Download → Plain text (.txt)"

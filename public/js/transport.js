@@ -34,7 +34,7 @@ function connectOnline({ room, role, hostKey, onState, onStatus }) {
       const msg = JSON.parse(e.data);
       if (msg.type === "state") {
         lastState = msg.state;
-        onState(msg.state, msg.now - Date.now());
+        onState(msg.state, msg.now - Date.now(), { tvs: msg.tvs });
       }
     };
     ws.onclose = (e) => {
@@ -72,7 +72,7 @@ function connectLocal({ role, onState, onStatus }) {
   const ch = new BroadcastChannel("qb-local");
   let state = null;
   try { state = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null"); } catch {}
-  const emit = () => onState(role === "host" ? state : publicView(state), 0);
+  const emit = () => onState(role === "host" ? state : publicView(state), 0, { tvs: null });
   const save = () => { try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch {} };
 
   ch.onmessage = (e) => {

@@ -13,79 +13,76 @@
 </head>
 <body class="host">
   <header class="host-bar">
-    <span class="dot" id="dot" title="Connection"></span>
     <span class="room" id="room"></span>
     <span class="title" id="title"></span>
-    <button class="btn ghost" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="tv-chip" id="tvChip"><span class="dot" id="dot"></span><span id="tvText">Connecting…</span></button>
+    <button class="btn ghost small" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
   </header>
 
   <main class="host-main">
-    <section class="panel" id="connect" hidden>
-      <h2>Put the board on the TV</h2>
-      <div id="connectBody"></div>
-    </section>
+    <div class="host-col">
+      <section class="panel" id="menu" hidden>
+        <div class="menu">
+          <button class="menu-item" id="scoresBtn">Show scoreboard on TV</button>
+          <button class="menu-item" id="tvHelpBtn">Put the board on a screen</button>
+          <button class="menu-item" id="editUsedBtn">Fix used squares</button>
+          <button class="menu-item" id="addTeamBtn">Add a team</button>
+          <button class="menu-item" id="handoffBtn">Host from another device</button>
+          <details class="menu-settings">
+            <summary class="menu-item">Timer and scoring</summary>
+            <div class="settings-grid" id="settingsForm">
+              <div class="field"><label for="setClue">Clue timer (seconds, 0 = off)</label><input class="inp" id="setClue" type="number" min="0" max="120" inputmode="numeric"></div>
+              <label class="check"><input type="checkbox" id="setAuto"> Start the timer when a clue opens</label>
+              <label class="check"><input type="checkbox" id="setWrong"> Wrong answers lose points</label>
+            </div>
+          </details>
+          <button class="menu-item" id="resetBtn">Reset board and scores</button>
+          <a class="menu-item" href="/">Set up a new game</a>
+        </div>
+      </section>
 
-    <section class="panel" id="menu" hidden>
-      <h2>Menu</h2>
-      <div class="menu">
-        <button class="btn" id="scoresBtn">Show scoreboard on TV</button>
-        <button class="btn" id="tvHelpBtn">Put the board on another screen</button>
-        <button class="btn" id="handoffBtn">Host from another device</button>
-        <details class="panel" style="padding:10px 14px;background:var(--felt)">
-          <summary style="cursor:pointer;font-weight:700">Timer and scoring</summary>
-          <div class="settings-grid" id="settingsForm">
-            <div class="field"><label for="setClue">Clue timer (seconds, 0 = off)</label><input class="inp" id="setClue" type="number" min="0" max="120" inputmode="numeric"></div>
-            <div class="field"><label for="setAns">Answer timer (seconds)</label><input class="inp" id="setAns" type="number" min="0" max="60" inputmode="numeric"></div>
-            <label class="check"><input type="checkbox" id="setAuto"> Start the timer when a clue opens</label>
-            <label class="check"><input type="checkbox" id="setWrong"> Wrong answers lose points</label>
-          </div>
-        </details>
-        <button class="btn" id="resetBtn">Reset board and scores</button>
-        <a class="btn ghost" href="/" style="text-decoration:none;text-align:center">Set up a new game</a>
+      <section class="panel" id="connect" hidden>
+        <h2>Put the board on the TV</h2>
+        <div id="connectBody"></div>
+      </section>
+
+      <section class="panel" id="boardPanel">
+        <div class="edit-banner" id="editBanner" hidden>
+          <span>Tap a square to mark it played or unplayed.</span>
+          <button class="btn small" id="editDoneBtn">Done</button>
+        </div>
+        <div class="mini-board" id="miniBoard"></div>
+      </section>
+
+      <section class="panel" id="nowPanel" hidden>
+        <div class="now-head">
+          <span class="now-cat"><span id="nowCat"></span> <span class="money" id="nowVal"></span></span>
+          <span class="now-timer" id="timerBox">
+            <span class="big-time" id="bigTime">–</span>
+            <button class="btn small" id="tToggle">Pause</button>
+            <button class="btn small ghost" id="tRestart">Restart</button>
+          </span>
+        </div>
+        <p class="now-clue" id="nowClue"></p>
+        <div class="now-answer">
+          <div class="lbl" id="ansLbl">Answer</div>
+          <div class="ans" id="nowAns"></div>
+          <div class="note" id="nowNote" hidden></div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="revealBtn">Show answer on TV</button>
+          <button class="btn" id="doneBtn">Back to board</button>
+        </div>
+        <button class="link-btn" id="cancelBtn">Close without marking it played</button>
+      </section>
+    </div>
+
+    <section class="panel teams-panel" id="teamsPanel">
+      <div class="panel-head">
+        <h2>Teams</h2>
+        <button class="link-btn" id="undoBtn">Undo</button>
       </div>
-    </section>
-
-    <section class="panel" id="boardPanel">
-      <h2>Pick a clue</h2>
-      <div class="mini-board" id="miniBoard"></div>
-      <div class="board-tools">
-        <button class="btn ghost" id="editUsedBtn" aria-pressed="false">Fix used squares</button>
-        <span id="editUsedHint" hidden>Tap a square to mark it used or unused.</span>
-      </div>
-    </section>
-
-    <section class="panel" id="nowPanel" hidden>
-      <div class="now-cat"><span id="nowCat"></span><span class="money" id="nowVal"></span></div>
-      <p class="now-clue" id="nowClue"></p>
-      <div class="now-answer">
-        <div class="lbl" id="ansLbl">Answer (only you can see this)</div>
-        <div class="ans" id="nowAns"></div>
-        <div class="note" id="nowNote" hidden></div>
-      </div>
-      <div class="actions">
-        <button class="btn primary" id="revealBtn">Show answer on TV</button>
-        <button class="btn" id="doneBtn">Back to board</button>
-        <button class="btn ghost" id="cancelBtn">Put clue back</button>
-      </div>
-    </section>
-
-
-    <section class="panel side" id="teamsPanel">
-      <h2>Teams</h2>
       <div id="teams"></div>
-      <div class="team-tools">
-        <button class="btn" id="undoBtn">Undo last score</button>
-        <button class="btn ghost" id="addTeamBtn">Add team</button>
-      </div>
-    </section>
-    <section class="panel timer-panel" id="timerPanel" hidden>
-      <div class="big-time" id="bigTime">–</div>
-      <div class="timer-btns">
-        <button class="btn" id="tStart">Start</button>
-        <button class="btn" id="tAnswer">Answer timer</button>
-        <button class="btn" id="tPlus">+5s</button>
-        <button class="btn ghost" id="tStop">Stop</button>
-      </div>
     </section>
   </main>
   <div class="toast" id="toast" hidden role="status"></div>

@@ -206,7 +206,6 @@ function payload() {
     teams: teams.map((t, i) => t.trim() || `Team ${i + 1}`),
     settings: {
       clueSeconds: +$("clueSecs").value || 0,
-      answerSeconds: +$("ansSecs").value || 0,
       autoStart: $("autoStart").checked,
       wrongLoses: $("wrongLoses").checked,
     },

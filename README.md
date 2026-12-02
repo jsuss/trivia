@@ -6,7 +6,9 @@ the TV is connected (AirPlay mirroring from an iPad, or a laptop over HDMI).
 
 - **Setup** `/`: import a Google Slides deck, use the sample, or build a board, then add teams and timer settings.
 - **TV** `/tv`: type the 4-letter room code. Tap once to turn on sound and keep the screen awake.
-- **Host** `/host?room=CODE`: pick clues, see the answer privately, show it on the TV, score teams, run the timer.
+- **Host** `/host?room=CODE`: pick clues, see the answer privately, show it on the TV, score teams, run the timer. The top bar shows whether a TV is connected.
+
+Scoring: each team gets one ✓ or ✗ per clue. Tap it again to take it back, or tap the other one to switch. Only one team can be marked correct on a clue.
 
 ## Making a game in Google Slides
 

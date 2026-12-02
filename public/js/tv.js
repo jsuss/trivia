@@ -120,11 +120,9 @@ function renderScores(prev) {
       return `<div class="score${bump ? " bump" : ""}"><span class="score-name">${esc(t.name)}</span><span class="score-pts${t.score < 0 ? " neg" : ""}">${formatMoney(t.score)}</span></div>`;
     })
     .join("");
-  if (prev) {
-    const up = state.teams.some((t) => prevScores[t.id] !== undefined && t.score > prevScores[t.id]);
-    const down = state.teams.some((t) => prevScores[t.id] !== undefined && t.score < prevScores[t.id]);
-    if (up) sfx.correct(); else if (down) sfx.wrong();
-  }
+  // Sounds only for new ✓/✗ marks, not for undo or score edits.
+  const mark = state.lastMark;
+  if (prev && mark && mark.n !== prev.lastMark?.n) (mark.kind === "correct" ? sfx.correct : sfx.wrong)();
 }
 
 function renderClue(prev) {
