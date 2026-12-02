@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quiz Board TV">
+<meta name="theme-color" content="#0d3836">
+<link rel="manifest" href="/tv.webmanifest">
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<title>Quiz Board · TV</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="tv">
+  <main class="tv-stage" id="stage">
+    <div class="board" id="board"></div>
+    <section class="clue-card" id="clue" hidden aria-live="polite">
+      <div class="clue-head"><span class="clue-cat" id="clueCat"></span><span class="clue-val" id="clueVal"></span></div>
+      <div class="clue-body">
+        <p class="clue-text" id="clueText"></p>
+        <p class="clue-answer" id="clueAnswer" hidden></p>
+      </div>
+      <div class="timer idle" id="timer"><div class="timer-track"><div class="timer-fill" id="timerFill"></div></div><span class="timer-num" id="timerNum"></span></div>
+    </section>
+    <section class="standings" id="standings" hidden><h1>Scores</h1><ol id="standingsList"></ol></section>
+  </main>
+  <footer class="scores" id="scores"></footer>
+  <div class="room-tag" id="roomTag"></div>
+  <div class="status-pill" id="status" hidden></div>
+
+  <div class="tv-overlay" id="join" hidden>
+    <div>
+      <h1>Quiz Board</h1>
+      <p>Type the room code shown on the host's screen.</p>
+      <form class="code-form" id="joinForm">
+        <input class="code-input" id="codeInput" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code" placeholder="ABCD">
+        <button class="btn primary" type="submit">Show board</button>
+      </form>
+      <p id="joinErr" hidden></p>
+    </div>
+  </div>
+  <div class="tv-overlay" id="tapStart" hidden>
+    <div>
+      <h1>Ready</h1>
+      <p>Tap or click anywhere to start. This turns on sound and keeps the screen awake.</p>
+    </div>
+  </div>
+  <script type="module" src="/js/tv.js"></script>
+</body>
+</html>

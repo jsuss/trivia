@@ -1,0 +1,215 @@
+{
+  "title": "Friendsgiving Jeopardy",
+  "categories": [
+    {
+      "name": "Turkey TV",
+      "clues": [
+        {
+          "value": 200,
+          "clue": "A 1973 classic that a group of friends gather and contemplate gratitude.",
+          "answer": "A Charlie Brown Thanksgiving",
+          "note": ""
+        },
+        {
+          "value": 400,
+          "clue": "This movie is about a security guard who protects his job during Black Friday",
+          "answer": "Paul Blart: Mall Cop",
+          "note": ""
+        },
+        {
+          "value": 600,
+          "clue": "In Planes, Trains, & Automobiles, what was Del Griffith a salesman for?",
+          "answer": "Shower Curtain Rings",
+          "note": ""
+        },
+        {
+          "value": 800,
+          "clue": "This murder mystery movie came out the day before Thanksgiving in 2019",
+          "answer": "Knives Out",
+          "note": ""
+        },
+        {
+          "value": 1000,
+          "clue": "What movie is this quote from?\n“The Gods of my tribe have spoke. They have said ‘Do not trust the pilgrims, especially Sarah Miller’.”",
+          "answer": "The Addams Family Values",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "Macy’s Parade",
+      "clues": [
+        {
+          "value": 200,
+          "clue": "What city does the Macy’s Day Parade take place?",
+          "answer": "New York City",
+          "note": ""
+        },
+        {
+          "value": 400,
+          "clue": "What years was the Macy’s Day Parade suspended?",
+          "answer": "1942 - 1944",
+          "note": "WWII — materials used for war effort"
+        },
+        {
+          "value": 600,
+          "clue": "What animated character holds the record for most appearances in Macy’s Day Parade history?",
+          "answer": "Snoopy",
+          "note": ""
+        },
+        {
+          "value": 800,
+          "clue": "In 1946, it was the first time the parade was _________",
+          "answer": "Televised",
+          "note": ""
+        },
+        {
+          "value": 1000,
+          "clue": "Until 1939, who walked the balloons?",
+          "answer": "Horses",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "Thanksgiving History",
+      "clues": [
+        {
+          "value": 200,
+          "clue": "What 2 states do historians argue the first Thanksgiving was held?",
+          "answer": "Massachusetts & Florida",
+          "note": ""
+        },
+        {
+          "value": 400,
+          "clue": "Which US president kickstarted the annual Thanksgiving tradition?",
+          "answer": "Abraham Lincoln",
+          "note": ""
+        },
+        {
+          "value": 600,
+          "clue": "What invention occurred due to an employee ordering 260 extra tons of frozen turkey",
+          "answer": "TV tray dinners",
+          "note": ""
+        },
+        {
+          "value": 800,
+          "clue": "Besides turkey, what modern Thanksgiving staple food was missing from 1st Thanksgiving table?",
+          "answer": "Mashed potatoes",
+          "note": ""
+        },
+        {
+          "value": 1000,
+          "clue": "Which Patuxet man helped interpret during the first Thanksgiving?",
+          "answer": "Squanto",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "For the Foodies",
+      "clues": [
+        {
+          "value": 200,
+          "clue": "What category of food are pumpkins considered?",
+          "answer": "Fruit",
+          "note": ""
+        },
+        {
+          "value": 400,
+          "clue": "What flavor was the largest pie (3,699lbs) that was made in Ohio?",
+          "answer": "Pumpkin",
+          "note": ""
+        },
+        {
+          "value": 600,
+          "clue": "Statistically, what dish is most popular among Americans?",
+          "answer": "Stuffing",
+          "note": ""
+        },
+        {
+          "value": 800,
+          "clue": "What type of food was eaten at the first Thanksgiving, but hardly seen in modern day tables?",
+          "answer": "Seafood",
+          "note": ""
+        },
+        {
+          "value": 1000,
+          "clue": "About how many cranberries does it take to make 1 can of cranberry sauce?",
+          "answer": "~200",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "In Pop Culture",
+      "clues": [
+        {
+          "value": 200,
+          "clue": "Which sitcom features a Thanksgiving episode where character put a turkey on their head?",
+          "answer": "Friends",
+          "note": ""
+        },
+        {
+          "value": 400,
+          "clue": "What football teams have played on Thanksgiving day since 1966?",
+          "answer": "Detroit Lions & Dallas Cowboys",
+          "note": ""
+        },
+        {
+          "value": 600,
+          "clue": "What Marvel movie features a Thanksgiving meal where the villain realizes the superhero’s identity?",
+          "answer": "Spider-Man",
+          "note": ""
+        },
+        {
+          "value": 800,
+          "clue": "In what movie did they serve buttered toast, jelly beans, popcorn, and pretzels for Thanksgiving?",
+          "answer": "A Charlie Brown Thanksgiving",
+          "note": ""
+        },
+        {
+          "value": 1000,
+          "clue": "Who was the first video game character to appear in Macy’s Day Parade (1993)?",
+          "answer": "Sonic the Hedgehog",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "Thanksgiving Traditions",
+      "clues": [
+        {
+          "value": 200,
+          "clue": "This term started circulating in 2007",
+          "answer": "Friendsgiving",
+          "note": ""
+        },
+        {
+          "value": 400,
+          "clue": "Where did the tradition of breaking the wishbone originate?",
+          "answer": "Italy",
+          "note": ""
+        },
+        {
+          "value": 600,
+          "clue": "How many people attend the Macy’s Day Parade in-person?",
+          "answer": "3.5 million",
+          "note": ""
+        },
+        {
+          "value": 800,
+          "clue": "Originally there were only 6 participants, now there are more than 1 million people who participate in one of these during Thanksgiving",
+          "answer": "Turkey Trots",
+          "note": ""
+        },
+        {
+          "value": 1000,
+          "clue": "What competition show is pre-recorded then broadcast on Thanksgiving Day?",
+          "answer": "The National Dog Show",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

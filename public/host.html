@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#082624">
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<title>Quiz Board · Host</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="host">
+  <header class="host-bar">
+    <span class="dot" id="dot" title="Connection"></span>
+    <span class="room" id="room"></span>
+    <span class="title" id="title"></span>
+    <button class="btn ghost" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <main class="host-main">
+    <section class="panel" id="connect" hidden>
+      <h2>Put the board on the TV</h2>
+      <div id="connectBody"></div>
+    </section>
+
+    <section class="panel" id="menu" hidden>
+      <h2>Menu</h2>
+      <div class="menu">
+        <button class="btn" id="scoresBtn">Show scoreboard on TV</button>
+        <button class="btn" id="tvHelpBtn">Put the board on another screen</button>
+        <button class="btn" id="handoffBtn">Host from another device</button>
+        <details class="panel" style="padding:10px 14px;background:var(--felt)">
+          <summary style="cursor:pointer;font-weight:700">Timer and scoring</summary>
+          <div class="settings-grid" id="settingsForm">
+            <div class="field"><label for="setClue">Clue timer (seconds, 0 = off)</label><input class="inp" id="setClue" type="number" min="0" max="120" inputmode="numeric"></div>
+            <div class="field"><label for="setAns">Answer timer (seconds)</label><input class="inp" id="setAns" type="number" min="0" max="60" inputmode="numeric"></div>
+            <label class="check"><input type="checkbox" id="setAuto"> Start the timer when a clue opens</label>
+            <label class="check"><input type="checkbox" id="setWrong"> Wrong answers lose points</label>
+          </div>
+        </details>
+        <button class="btn" id="resetBtn">Reset board and scores</button>
+        <a class="btn ghost" href="/" style="text-decoration:none;text-align:center">Set up a new game</a>
+      </div>
+    </section>
+
+    <section class="panel" id="boardPanel">
+      <h2>Pick a clue</h2>
+      <div class="mini-board" id="miniBoard"></div>
+      <div class="board-tools">
+        <button class="btn ghost" id="editUsedBtn" aria-pressed="false">Fix used squares</button>
+        <span id="editUsedHint" hidden>Tap a square to mark it used or unused.</span>
+      </div>
+    </section>
+
+    <section class="panel" id="nowPanel" hidden>
+      <div class="now-cat"><span id="nowCat"></span><span class="money" id="nowVal"></span></div>
+      <p class="now-clue" id="nowClue"></p>
+      <div class="now-answer">
+        <div class="lbl" id="ansLbl">Answer (only you can see this)</div>
+        <div class="ans" id="nowAns"></div>
+        <div class="note" id="nowNote" hidden></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="revealBtn">Show answer on TV</button>
+        <button class="btn" id="doneBtn">Back to board</button>
+        <button class="btn ghost" id="cancelBtn">Put clue back</button>
+      </div>
+    </section>
+
+
+    <section class="panel side" id="teamsPanel">
+      <h2>Teams</h2>
+      <div id="teams"></div>
+      <div class="team-tools">
+        <button class="btn" id="undoBtn">Undo last score</button>
+        <button class="btn ghost" id="addTeamBtn">Add team</button>
+      </div>
+    </section>
+    <section class="panel timer-panel" id="timerPanel" hidden>
+      <div class="big-time" id="bigTime">–</div>
+      <div class="timer-btns">
+        <button class="btn" id="tStart">Start</button>
+        <button class="btn" id="tAnswer">Answer timer</button>
+        <button class="btn" id="tPlus">+5s</button>
+        <button class="btn ghost" id="tStop">Stop</button>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" hidden role="status"></div>
+  <script type="module" src="/js/host.js"></script>
+</body>
+</html>

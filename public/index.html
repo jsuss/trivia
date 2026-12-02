@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d3836">
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<title>Quiz Board</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="setup">
+  <header class="setup-hero">
+    <h1>Quiz Board</h1>
+    <p>Run game-night trivia with the board on the TV and the answers on your phone. Load a game, add teams, and start.</p>
+  </header>
+
+  <section class="step" id="stepSource">
+    <h2>Load a game</h2>
+    <p>Bring in a deck you already made, or start from scratch.</p>
+    <div class="sources">
+      <button class="source" id="srcSlides"><b>From Google Slides</b><span>In Slides: File → Download → Plain text (.txt). Then pick that file.</span></button>
+      <button class="source" id="srcPaste"><b>Paste slide text</b><span>Copy the text from the .txt download and paste it.</span></button>
+      <button class="source" id="srcSample"><b>Friendsgiving sample</b><span>The Thanksgiving game, ready to play.</span></button>
+      <button class="source" id="srcBlank"><b>Blank board</b><span>6 categories × 5 clues to fill in here.</span></button>
+      <button class="source" id="srcJson"><b>Open a game file</b><span>A .json file saved from Quiz Board.</span></button>
+    </div>
+    <input type="file" id="fileSlides" accept=".txt,text/plain" hidden>
+    <input type="file" id="fileJson" accept=".json,application/json" hidden>
+    <div id="pasteBox" hidden>
+      <textarea class="paste" id="pasteText" placeholder="Paste the slide text here"></textarea>
+      <button class="btn primary" id="pasteGo" style="margin-top:8px">Import text</button>
+    </div>
+    <div id="savedWrap" hidden>
+      <p class="lbl-sm" style="margin:16px 0 0">Saved on this device</p>
+      <div class="saved-list" id="savedList"></div>
+    </div>
+  </section>
+
+  <section class="step" id="stepEdit" hidden>
+    <h2>Check the clues</h2>
+    <p>Fix anything the import got wrong. Answers and notes only show on the host's screen until revealed.</p>
+    <ul class="warnings" id="warnings" hidden></ul>
+    <div class="field"><label for="gameTitle">Game name</label><input class="inp title-inp" id="gameTitle"></div>
+    <div class="cat-tabs" id="catTabs" role="tablist"></div>
+    <div id="catEditor"></div>
+    <div class="file-actions">
+      <button class="btn" id="saveBtn">Save on this device</button>
+      <button class="btn ghost" id="downloadBtn">Download game file</button>
+    </div>
+  </section>
+
+  <section class="step" id="stepTeams" hidden>
+    <h2>Teams and timer</h2>
+    <p>You can rename or add teams during the game too.</p>
+    <div class="teams-edit" id="teamsEdit"></div>
+    <button class="btn ghost" id="addTeam" style="margin-top:8px">Add team</button>
+    <div class="settings-grid">
+      <div class="field"><label for="clueSecs">Clue timer (seconds, 0 = off)</label><input class="inp" id="clueSecs" type="number" min="0" max="120" value="15" inputmode="numeric"></div>
+      <div class="field"><label for="ansSecs">Answer timer after calling on a team (seconds)</label><input class="inp" id="ansSecs" type="number" min="0" max="60" value="5" inputmode="numeric"></div>
+      <label class="check"><input type="checkbox" id="autoStart" checked> Start the timer when a clue opens</label>
+      <label class="check"><input type="checkbox" id="wrongLoses" checked> Wrong answers lose points</label>
+    </div>
+  </section>
+
+  <section class="step" id="stepStart" hidden>
+    <h2>Start</h2>
+    <p>Run the game from this device. You'll get a code to type on whatever is showing the TV.</p>
+    <div class="start-row">
+      <button class="btn primary" id="startOnline">Start game<span class="sub">TV and host on any devices, over Wi-Fi</span></button>
+      <button class="btn" id="startLocal">Play on this laptop only<span class="sub">No Wi-Fi needed: two windows, one on the TV</span></button>
+    </div>
+    <p class="hint" id="startErr" hidden></p>
+  </section>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script type="module" src="/js/setup.js"></script>
+</body>
+</html>
