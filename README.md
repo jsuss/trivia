@@ -1,6 +1,6 @@
 # Quiz Board
 
-Game-night trivia board. The board shows on the TV and the host runs the game
+Game-night trivia board in classic quiz-show blue and gold. The board shows on the TV and the host runs the game
 from a phone or iPad. The two screens sync over Wi-Fi, so it doesn't matter how
 the TV is connected (AirPlay mirroring from an iPad, or a laptop over HDMI).
 

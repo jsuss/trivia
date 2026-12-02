@@ -1,16 +1,16 @@
-/* Game-table felt, marigold values, chalk text.
+/* Quiz-show theme: royal blue board, gold values, white text.
    Big Shoulders Display: scoreboard signage for values, categories, scores.
    Atkinson Hyperlegible: clue text, built for reading at a distance. */
 :root {
-  --felt: #0d3836;
-  --felt-deep: #082624;
-  --tile: #145350;
-  --tile-hi: #1b6a66;
-  --marigold: #f4b43a;
-  --chalk: #f2eee3;
-  --chalk-dim: #a9c2bd;
-  --berry: #e5574b;
-  --mint: #79d59c;
+  --felt: #0a0f6b;
+  --felt-deep: #05083d;
+  --tile: #0c1fb8;
+  --tile-hi: #1a35d6;
+  --marigold: #ffcc33;
+  --chalk: #ffffff;
+  --chalk-dim: #aab4f0;
+  --berry: #ff5a4f;
+  --mint: #4fe39a;
   --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --r: 10px;
@@ -36,8 +36,8 @@ button { cursor: pointer; }
 }
 .btn:hover { background: var(--tile-hi); }
 .btn:active { transform: translateY(1px); }
-.btn.primary { background: var(--marigold); color: #2a1d02; }
-.btn.primary:hover { background: #ffc657; }
+.btn.primary { background: var(--marigold); color: #1a1300; }
+.btn.primary:hover { background: #ffd95c; }
 .btn.ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--tile-hi); }
 .btn.good { background: var(--mint); color: #062615; }
 .btn.bad { background: var(--berry); color: #2b0603; }
@@ -48,44 +48,42 @@ button { cursor: pointer; }
 .tv.pointer { cursor: default; }
 .tv-stage { position: relative; min-height: 0; padding: 1.6vmin; }
 .board {
-  height: 100%; display: grid; gap: 0.9vmin;
+  height: 100%; display: grid; gap: 0.7vmin; padding: 0.7vmin; background: #000; border-radius: 0.8vmin;
   grid-template-columns: repeat(var(--cols), 1fr);
   grid-template-rows: minmax(0, 1.15fr) repeat(var(--rows), minmax(0, 1fr));
 }
 .cat, .tile {
-  border-radius: 0.8vmin; display: grid; place-items: center; text-align: center; min-width: 0;
+  display: grid; place-items: center; text-align: center; min-width: 0; background: var(--tile);
 }
 .cat {
-  background: var(--felt-deep); padding: 0.6vmin 0.8vmin;
-  font: 800 clamp(14px, 2.9vmin, 40px)/1.02 var(--display); text-transform: none;
-  color: var(--chalk); overflow-wrap: anywhere;
-  border-bottom: 0.5vmin solid var(--marigold);
+  padding: 0.6vmin 0.8vmin; margin-bottom: 0.7vmin;
+  font: 800 clamp(14px, 3vmin, 42px)/1.02 var(--display);
+  color: #fff; overflow-wrap: anywhere; text-shadow: 0.25vmin 0.25vmin 0 #000;
 }
 .tile {
-  background: linear-gradient(180deg, var(--tile-hi), var(--tile));
-  box-shadow: inset 0 -0.5vmin 0 rgba(0,0,0,.25);
+  box-shadow: inset 0 0 1.4vmin rgba(0,0,0,.35);
   font: 900 clamp(20px, 7vmin, 110px)/1 var(--display); color: var(--marigold);
-  text-shadow: 0 0.35vmin 0 rgba(0,0,0,.35);
+  text-shadow: 0.4vmin 0.4vmin 0 #000;
 }
-.tile.used { background: var(--felt-deep); box-shadow: none; color: transparent; text-shadow: none; }
+.tile.used { color: transparent; text-shadow: none; }
 
 .clue-card {
-  position: absolute; inset: 1.6vmin; border-radius: 1.2vmin;
-  background: linear-gradient(180deg, var(--tile-hi), var(--tile) 60%, var(--felt-deep));
+  position: absolute; inset: 1.6vmin; border-radius: 0.8vmin;
+  background: var(--tile); box-shadow: inset 0 0 0 0.7vmin #000, inset 0 0 6vmin rgba(0,0,0,.35);
   display: grid; grid-template-rows: auto 1fr auto; padding: 3vmin 5vmin 0;
   transform-origin: 0 0;
 }
 .clue-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2vmin; }
 .clue-cat { font: 800 clamp(16px, 4vmin, 54px)/1 var(--display); color: var(--chalk-dim); }
-.clue-val { font: 900 clamp(22px, 7vmin, 96px)/1 var(--display); color: var(--marigold); }
+.clue-val { font: 900 clamp(22px, 7vmin, 96px)/1 var(--display); color: var(--marigold); text-shadow: 0.35vmin 0.35vmin 0 #000; }
 .clue-body { display: grid; align-content: center; justify-items: center; gap: 4vmin; min-height: 0; text-align: center; }
 .clue-text {
-  margin: 0; max-width: 34ch; white-space: pre-line; font-weight: 700;
+  margin: 0; max-width: 34ch; white-space: pre-line; font-weight: 700; text-shadow: 0.3vmin 0.3vmin 0 #000;
   font-size: var(--fs, 6vmin); line-height: 1.22; text-wrap: balance;
 }
 .clue-answer {
   margin: 0; font: 900 var(--afs, 8vmin)/1.05 var(--display); color: var(--marigold);
-  max-width: 24ch; text-wrap: balance;
+  max-width: 24ch; text-wrap: balance; text-shadow: 0.35vmin 0.35vmin 0 #000;
 }
 .clue-answer.show { animation: pop 380ms cubic-bezier(.2,1.4,.4,1); }
 @keyframes pop { from { transform: scale(.85); opacity: 0; } }
@@ -129,7 +127,7 @@ button { cursor: pointer; }
 
 .tv-overlay {
   position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; text-align: center;
-  background: rgba(8,38,36,.94); cursor: default; padding: 24px;
+  background: rgba(5,8,61,.95); cursor: default; padding: 24px;
 }
 .tv-overlay h1 { font: 900 clamp(32px, 9vmin, 120px)/1 var(--display); color: var(--marigold); margin: 0 0 0.3em; }
 .tv-overlay p { font-size: clamp(16px, 3vmin, 34px); color: var(--chalk-dim); margin: 0.3em 0; }
@@ -193,7 +191,7 @@ button { cursor: pointer; }
   font: 900 22px/1 var(--display);
 }
 .mini-tile:hover { background: var(--tile-hi); }
-.mini-tile.used { background: transparent; color: rgba(169,194,189,.35); box-shadow: inset 0 0 0 1px rgba(169,194,189,.15); font-size: 16px; }
+.mini-tile.used { background: transparent; color: rgba(170,180,240,.35); box-shadow: inset 0 0 0 1px rgba(170,180,240,.18); font-size: 16px; }
 .edit-used .mini-tile { box-shadow: inset 0 0 0 2px var(--marigold); }
 .edit-banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--marigold); font-weight: 700; }
 
@@ -294,7 +292,7 @@ textarea.inp { resize: vertical; min-height: 2.6em; }
 .title-inp { font: 800 26px/1.1 var(--display); }
 .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 10px; }
 .cat-tab { border: 0; border-radius: 8px; padding: 8px 12px; background: var(--tile); font-weight: 700; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cat-tab[aria-selected="true"] { background: var(--marigold); color: #2a1d02; }
+.cat-tab[aria-selected="true"] { background: var(--marigold); color: #1a1300; }
 .cat-tab.warn::after { content: " •"; color: var(--berry); }
 .clue-edit { display: grid; grid-template-columns: 70px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07); }
 .clue-edit .money { color: var(--marigold); font-size: 26px; padding-top: 22px; }
